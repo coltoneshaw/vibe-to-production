@@ -103,7 +103,7 @@ def create_app():
         ver = get_db().execute("SHOW server_version").fetchone()["server_version"].split()[0]
         app_rows, platform_rows = checks.collect(f"PostgreSQL {ver}, connected", True, True)
         return render_template("index.html", ships=ships, shortages=shortages, avg=avg, fmc=fmc,
-                               at_risk=at_risk, version=APP_VERSION,
+                               at_risk=at_risk, version=APP_VERSION, where=checks.where_label(APP_VERSION), cluster="KUBERNETES_SERVICE_HOST" in os.environ,
                                checks=[("Built to the production standard", app_rows), ("Where it runs", platform_rows)],
                                footer="Served by pod " + os.environ.get("HOSTNAME", "local"))
 
