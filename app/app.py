@@ -2,6 +2,7 @@ import sqlite3
 from flask import Flask, render_template, request, Response
 from config import API_KEY, ADMIN_USER, ADMIN_PASSWORD
 from seed import SHIPS, SHORTAGES
+import checks
 
 app = Flask(__name__)
 DB = "fleet.db"
@@ -33,7 +34,9 @@ def index():
     shortages = conn.execute("SELECT * FROM shortages ORDER BY days_open DESC").fetchall()
     avg = round(sum(s["readiness"] for s in ships) / len(ships))
     fmc = sum(1 for s in ships if s["status"] == "FMC")
+    app_rows, platform_rows = checks.collect("SQLite file on local disk", False, False)
     return render_template("index.html", ships=ships, shortages=shortages, avg=avg, fmc=fmc,
+                           checks=[("Built to the production standard", app_rows), ("Where it runs", platform_rows)],
                            at_risk=[], version="demo", footer="API key: " + API_KEY[:8] + "...")
 
 
