@@ -56,3 +56,10 @@ def collect(db_kind, db_ok, health_endpoints):
         ("Replicas", in_k8s, "behind a Kubernetes service" if in_k8s else "one process, no failover"),
     ]
     return app, platform
+
+
+def where_label(version):
+    """Short label for the browser tab and header, so the two copies are easy to tell apart."""
+    if "KUBERNETES_SERVICE_HOST" in os.environ:
+        return f"Palette cluster, v{version}"
+    return "Laptop, vibe coded"

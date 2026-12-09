@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fleet readiness</title>
+<title>{{ where }}: Fleet readiness</title>
 <style>
   :root { --ink:#012121; --muted:#3C4949; --teal:#1F7A78; --paper:#F7F1ED; --line:#E0DCD7; --gold:#DE8D2A; --red:#B94B01; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--paper); color:var(--ink); }
   header { padding:24px 40px 8px; display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; }
   h1 { margin:0; font-size:34px; }
+  .where { font-size:20px; font-weight:700; padding:8px 16px; border-radius:999px; background:{{ "#1F7A78" if cluster else "#B94B01" }}; color:#fff; }
   .sub { color:var(--muted); font-size:16px; }
   .banner { margin:12px 40px 0; padding:12px 18px; border-radius:10px; background:#fff; border-left:0; font-size:17px; }
   .banner b { color:var(--red); }
@@ -47,7 +48,7 @@
     <h1>Fleet readiness</h1>
     <div class="sub">Synthetic workshop data. Not real ships or readiness figures.</div>
   </div>
-  <div class="sub">Version {{ version }}</div>
+  <div class="where">{{ where }}</div>
 </header>
 {% if at_risk %}
 <div class="banner"><b>{{ at_risk|length }} ships below 70% readiness:</b> {{ at_risk|map(attribute='name')|join(', ') }}</div>

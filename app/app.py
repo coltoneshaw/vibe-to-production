@@ -37,7 +37,7 @@ def index():
     app_rows, platform_rows = checks.collect("SQLite file on local disk", False, False)
     return render_template("index.html", ships=ships, shortages=shortages, avg=avg, fmc=fmc,
                            checks=[("Built to the production standard", app_rows), ("Where it runs", platform_rows)],
-                           at_risk=[], version="demo", footer="API key: " + API_KEY[:8] + "...")
+                           at_risk=[], version="demo", where=checks.where_label("demo"), cluster=False, footer="API key: " + API_KEY[:8] + "...")
 
 
 if __name__ == "__main__":
