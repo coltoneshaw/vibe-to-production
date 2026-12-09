@@ -43,13 +43,6 @@ resource "spectrocloud_cluster_profile" "fleet" {
       required      = true
       default_value = each.key
     }
-    variable {
-      name          = "show_at_risk"
-      display_name  = "Show at-risk banner"
-      format        = "boolean"
-      required      = true
-      default_value = each.value.show_at_risk
-    }
   }
 
   pack {
@@ -68,7 +61,7 @@ resource "spectrocloud_cluster_profile" "fleet" {
     tag  = each.key
     manifest {
       name    = "fleet-dashboard"
-      content = file("${path.module}/../fleet-dashboard.yaml")
+      content = replace(file("${path.module}/../fleet-dashboard.yaml"), "__SHOW_AT_RISK__", each.value.show_at_risk)
     }
   }
 }

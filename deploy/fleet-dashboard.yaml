@@ -39,7 +39,7 @@ data:
   DB_PORT: "5432"
   DB_NAME: fleet
   DB_USER: fleet
-  SHOW_AT_RISK: "{{.spectro.var.show_at_risk}}"
+  SHOW_AT_RISK: "__SHOW_AT_RISK__"
 ---
 apiVersion: v1
 kind: Service
