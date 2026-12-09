@@ -61,5 +61,5 @@ def collect(db_kind, db_ok, health_endpoints):
 def where_label(version):
     """Short label for the browser tab and header, so the two copies are easy to tell apart."""
     if "KUBERNETES_SERVICE_HOST" in os.environ:
-        return f"Palette cluster, v{version}"
-    return "Laptop, vibe coded"
+        return f"prod v{version}"
+    return "local"
