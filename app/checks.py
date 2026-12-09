@@ -33,8 +33,6 @@ def _fs_read_only():
 
 
 # Environment facts do not change while the process runs, so read them once.
-_INTERNET = _internet_reachable()
-_FIPS = _fips()
 _RO = _fs_read_only()
 
 
@@ -54,8 +52,7 @@ def collect(db_kind, db_ok, health_endpoints):
     ]
     platform = [
         ("Where", in_k8s, f"Kubernetes pod {pod}" + (f" on {node}" if node else "") if in_k8s else "A container on a laptop"),
-        ("FIPS mode", _FIPS, "enabled on the host kernel" if _FIPS else "not enabled"),
-        ("Kernel", _FIPS, os.uname().release),
-        ("Internet", not _INTERNET, "no outbound access (airgapped)" if not _INTERNET else "open to the internet"),
+        ("Kernel", "-fips" in os.uname().release, os.uname().release + (" (FIPS kernel build)" if "-fips" in os.uname().release else "")),
+        ("Replicas", in_k8s, "behind a Kubernetes service" if in_k8s else "one process, no failover"),
     ]
     return app, platform
