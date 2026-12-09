@@ -10,6 +10,7 @@ import psycopg
 from psycopg.rows import dict_row
 from flask import Flask, g, jsonify, render_template, request
 
+import checks
 from seed import SHIPS, SHORTAGES
 
 APP_VERSION = os.environ.get("APP_VERSION", "dev")
@@ -99,8 +100,11 @@ def create_app():
         avg = round(sum(s["readiness"] for s in ships) / len(ships)) if ships else 0
         fmc = sum(1 for s in ships if s["status"] == "FMC")
         at_risk = [s for s in ships if s["readiness"] < 70] if SHOW_AT_RISK else []
+        ver = get_db().execute("SHOW server_version").fetchone()["server_version"].split()[0]
+        app_rows, platform_rows = checks.collect(f"PostgreSQL {ver}, connected", True, True)
         return render_template("index.html", ships=ships, shortages=shortages, avg=avg, fmc=fmc,
                                at_risk=at_risk, version=APP_VERSION,
+                               checks=[("Built to the production standard", app_rows), ("Where it runs", platform_rows)],
                                footer="Served by pod " + os.environ.get("HOSTNAME", "local"))
 
     @app.get("/api/ships")

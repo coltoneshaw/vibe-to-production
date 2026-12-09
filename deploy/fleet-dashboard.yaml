@@ -13,13 +13,16 @@ spec:
       initContainers:
         - name: migrate
           image: ghcr.io/coltoneshaw/fleet-readiness:{{.spectro.var.app_version}}
+          imagePullPolicy: Always
           command: ["python", "migrate.py"]
           envFrom: [{configMapRef: {name: fleet-config}}, {secretRef: {name: fleet-db}}]
           securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}
       containers:
         - name: web
           image: ghcr.io/coltoneshaw/fleet-readiness:{{.spectro.var.app_version}}
+          imagePullPolicy: Always
           ports: [{containerPort: 8080}]
+          env: [{name: NODE_NAME, valueFrom: {fieldRef: {fieldPath: spec.nodeName}}}]
           envFrom: [{configMapRef: {name: fleet-config}}, {secretRef: {name: fleet-db}}]
           args: ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "2", "--worker-tmp-dir", "/tmp", "app:app"]
           livenessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 10}

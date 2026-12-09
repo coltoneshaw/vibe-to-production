@@ -32,6 +32,12 @@
   .FMC { background:#e3f0ef; color:var(--teal); }
   .PMC { background:#fbefd9; color:#8a5a12; }
   .NMC { background:#f6e0d3; color:var(--red); }
+  .checks { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .checks ul { list-style:none; margin:0; padding:0; }
+  .checks li { display:flex; align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid var(--line); font-size:17px; }
+  .mark { flex:none; width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:15px; }
+  .ok { background:var(--teal); } .no { background:var(--red); }
+  .checks .k { width:130px; color:var(--muted); font-weight:600; }
   footer { padding:0 40px 24px; color:var(--muted); font-size:14px; }
 </style>
 </head>
@@ -53,6 +59,20 @@
     <div class="tile"><div class="n">{{ fmc }}</div><div class="l">Fully mission capable</div></div>
     <div class="tile"><div class="n">{{ shortages|length }}</div><div class="l">Open parts shortages</div></div>
   </section>
+  {% if checks %}
+  <section class="checks">
+    {% for title, rows in checks %}
+    <div class="card">
+      <h2>{{ title }}</h2>
+      <ul>
+        {% for label, ok, detail in rows %}
+        <li><span class="mark {{ 'ok' if ok else 'no' }}">{{ '✓' if ok else '✗' }}</span><span class="k">{{ label }}</span><span>{{ detail }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
   <section class="card">
     <h2>Readiness by ship</h2>
     <table>
